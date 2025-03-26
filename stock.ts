@@ -132,4 +132,19 @@ export class StockExchange {
     
     return stock.currentPrice * quantity;
   }
+
+  // New methods for serialization/deserialization
+  getAllUserHoldings(): Record<string, UserHolding[]> {
+    const holdingsObject: Record<string, UserHolding[]> = {};
+    
+    this.userHoldings.forEach((holdings, address) => {
+      holdingsObject[address] = holdings;
+    });
+    
+    return holdingsObject;
+  }
+  
+  loadUserHoldings(holdings: Map<string, UserHolding[]>): void {
+    this.userHoldings = new Map(holdings);
+  }
 }

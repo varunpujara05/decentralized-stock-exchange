@@ -11,11 +11,15 @@ export class CLI {
   private storage: BlockchainStorage;
   private userAddress: string;
   
-  constructor(blockchain: Blockchain, stockExchange: StockExchange) {
+  constructor(blockchain: Blockchain, stockExchange: StockExchange, userAddress?: string) {
     this.blockchain = blockchain;
     this.stockExchange = stockExchange;
-    this.storage = new BlockchainStorage(blockchain);
-    this.userAddress = `user-${Math.floor(Math.random() * 10000).toString(16)}`;
+    this.storage = new BlockchainStorage(blockchain, stockExchange);
+    this.userAddress = userAddress || `user-${Math.floor(Math.random() * 10000).toString(16)}`;
+  }
+  
+  getUserAddress(): string {
+    return this.userAddress;
   }
   
   async start() {
@@ -200,6 +204,8 @@ export class CLI {
       );
       
       this.stockExchange.executeTransaction(transaction);
+      // Save user holdings after transaction
+      this.storage.saveUserHoldings();
       
       console.log(chalk.green(`\n✅ Transaction created successfully!`));
       console.log(chalk.gray(`Transaction ID: ${transaction.id}`));
@@ -270,6 +276,8 @@ export class CLI {
       );
       
       this.stockExchange.executeTransaction(transaction);
+      // Save user holdings after transaction
+      this.storage.saveUserHoldings();
       
       console.log(chalk.green(`\n✅ Transaction created successfully!`));
       console.log(chalk.gray(`Transaction ID: ${transaction.id}`));
@@ -360,9 +368,13 @@ export class CLI {
     const minedBlock = this.blockchain.mineBlock(this.userAddress);
     const timeTaken = Date.now() - startTime;
     
+    // Automatically save blockchain after mining
+    this.storage.saveBlockchain();
+    
     console.log(chalk.green(`\n✅ Block successfully mined in ${timeTaken / 1000} seconds!`));
     console.log(chalk.magenta(`Block #${minedBlock.index} added to the blockchain.`));
     console.log(chalk.gray(`Hash: ${minedBlock.hash}`));
+    console.log(chalk.green(`✅ Blockchain automatically saved to disk.`));
     
     // Display the newly mined block
     this.displayBlock(minedBlock, true);
@@ -380,10 +392,10 @@ export class CLI {
   
   private saveBlockchain() {
     try {
-      this.storage.saveBlockchain();
-      console.log(chalk.green('\n💾 Blockchain data saved successfully!\n'));
+      this.storage.saveAll();
+      console.log(chalk.green('\n💾 Blockchain data and user holdings saved successfully!\n'));
     } catch (error) {
-      console.log(chalk.red('\n❌ Failed to save blockchain data.\n'));
+      console.log(chalk.red('\n❌ Failed to save data.\n'));
       console.error(error);
     }
   }

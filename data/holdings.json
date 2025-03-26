@@ -1,0 +1,12 @@
+{
+  "user-260f": [
+    {
+      "stockSymbol": "AAPL",
+      "quantity": 1
+    },
+    {
+      "stockSymbol": "GOOGL",
+      "quantity": 1
+    }
+  ]
+}
