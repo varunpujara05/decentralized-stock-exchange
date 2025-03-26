@@ -1,5 +1,5 @@
 import { Blockchain } from './blockchain';
-import { StockExchange, UserHolding } from './stock';
+import { StockExchange, type UserHolding } from './stock';
 import fs from 'fs';
 import path from 'path';
 
