@@ -1,0 +1,474 @@
+import chalk from 'chalk';
+import figlet from 'figlet';
+import inquirer from 'inquirer';
+import { Blockchain, type Transaction, type Block } from './blockchain';
+import { StockExchange, type Stock } from './stock';
+import { BlockchainStorage } from './storage';
+
+export class CLI {
+  private blockchain: Blockchain;
+  private stockExchange: StockExchange;
+  private storage: BlockchainStorage;
+  private userAddress: string;
+  
+  constructor(blockchain: Blockchain, stockExchange: StockExchange) {
+    this.blockchain = blockchain;
+    this.stockExchange = stockExchange;
+    this.storage = new BlockchainStorage(blockchain);
+    this.userAddress = `user-${Math.floor(Math.random() * 10000).toString(16)}`;
+  }
+  
+  async start() {
+    console.clear();
+    this.displayHeader();
+    await this.showMainMenu();
+  }
+  
+  private displayHeader() {
+    console.log(
+      chalk.blue(
+        figlet.textSync('DecentralStock', { horizontalLayout: 'full' })
+      )
+    );
+    console.log(
+      chalk.yellow('🌐 Decentralized Stock Exchange - Your address: ') + 
+      chalk.green(this.userAddress)
+    );
+    console.log(chalk.gray('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━'));
+  }
+  
+  private async showMainMenu() {
+    while (true) {
+      const { choice } = await inquirer.prompt([
+        {
+          type: 'list',
+          name: 'choice',
+          message: chalk.cyan('What would you like to do?'),
+          choices: [
+            { name: '📊 View Available Stocks', value: 'viewStocks' },
+            { name: '👝 View My Portfolio', value: 'viewPortfolio' },
+            { name: '💰 Buy Stocks', value: 'buyStocks' },
+            { name: '💸 Sell Stocks', value: 'sellStocks' },
+            { name: '📜 View Transaction History', value: 'viewHistory' },
+            { name: '⛏️ Mine Pending Transactions', value: 'mine' },
+            { name: '🔍 View Blockchain', value: 'viewBlockchain' },
+            { name: '✅ Verify Blockchain', value: 'verify' },
+            { name: '💾 Save Blockchain', value: 'save' },
+            { name: '❌ Exit', value: 'exit' }
+          ]
+        }
+      ]);
+      
+      switch (choice) {
+        case 'viewStocks':
+          this.viewStocks();
+          break;
+        case 'viewPortfolio':
+          this.viewPortfolio();
+          break;
+        case 'buyStocks':
+          await this.buyStocks();
+          break;
+        case 'sellStocks':
+          await this.sellStocks();
+          break;
+        case 'viewHistory':
+          await this.viewTransactionHistory();
+          break;
+        case 'mine':
+          this.mineTransactions();
+          break;
+        case 'viewBlockchain':
+          this.viewBlockchain();
+          break;
+        case 'verify':
+          this.verifyBlockchain();
+          break;
+        case 'save':
+          this.saveBlockchain();
+          break;
+        case 'exit':
+          console.log(chalk.green('Thank you for using the Decentralized Stock Exchange!'));
+          return;
+      }
+    }
+  }
+  
+  private viewStocks() {
+    const stocks = this.stockExchange.getAllStocks();
+    
+    console.log(chalk.magenta('\n📊 Available Stocks:'));
+    console.log(chalk.gray('┌─────────┬────────────────────────┬────────────┬───────────────┐'));
+    console.log(chalk.gray('│ Symbol  │ Name                   │ Price ($)  │ Available     │'));
+    console.log(chalk.gray('├─────────┼────────────────────────┼────────────┼───────────────┤'));
+    
+    stocks.forEach(stock => {
+      console.log(chalk.gray('│ ') + 
+        chalk.green(stock.symbol.padEnd(7)) + chalk.gray(' │ ') +
+        chalk.cyan(stock.name.padEnd(19)) + chalk.gray(' │ ') +
+        chalk.yellow(stock.currentPrice.toString().padEnd(10)) + chalk.gray(' │ ') +
+        chalk.blue(stock.availableShares.toString().padEnd(13)) + chalk.gray(' │')
+      );
+    });
+    
+    console.log(chalk.gray('└─────────┴────────────────────────┴────────────┴───────────────┘'));
+    console.log();
+  }
+  
+  private viewPortfolio(): void {
+    const holdings = this.stockExchange.getUserHoldings(this.userAddress);
+    
+    if (holdings.length === 0) {
+      console.log(chalk.yellow('\nYou don\'t own any stocks yet.\n'));
+      return;
+    }
+    
+    console.log(chalk.magenta('\n👝 Your Portfolio:'));
+    console.log(chalk.gray('┌─────────┬────────────┬────────────┬──────────────┐'));
+    console.log(chalk.gray('│ Symbol  │ Name       │ Quantity   │ Value ($)    │'));
+    console.log(chalk.gray('├─────────┼────────────┼────────────┼──────────────┤'));
+    
+    let totalPortfolioValue = 0;
+    
+    holdings.forEach(holding => {
+      const stock = this.stockExchange.getStock(holding.stockSymbol)!;
+      const value = stock.currentPrice * holding.quantity;
+      totalPortfolioValue += value;
+      
+      console.log(chalk.gray('│ ') + 
+        chalk.green(stock.symbol.padEnd(7)) + chalk.gray(' │ ') +
+        chalk.cyan(stock.name.substring(0, 10).padEnd(10)) + chalk.gray(' │ ') +
+        chalk.yellow(holding.quantity.toString().padEnd(10)) + chalk.gray(' │ ') +
+        chalk.blue(value.toFixed(2).padEnd(12)) + chalk.gray(' │')
+      );
+    });
+    
+    console.log(chalk.gray('├─────────┴────────────┴────────────┼──────────────┤'));
+    console.log(chalk.gray('│ ') + chalk.magenta('Total Portfolio Value'.padEnd(28)) + chalk.gray(' │ ') +
+      chalk.green(totalPortfolioValue.toFixed(2).padEnd(12)) + chalk.gray(' │'));
+    console.log(chalk.gray('└──────────────────────────────────┴──────────────┘'));
+    console.log();
+  }
+  
+  private async buyStocks() {
+    const stocks = this.stockExchange.getAllStocks();
+    
+    const { stockSymbol } = await inquirer.prompt([
+      {
+        type: 'list',
+        name: 'stockSymbol',
+        message: chalk.cyan('Which stock would you like to buy?'),
+        choices: stocks.map(stock => ({
+          name: `${stock.symbol} - ${stock.name} ($${stock.currentPrice})`,
+          value: stock.symbol
+        }))
+      }
+    ]);
+    
+    const stock = this.stockExchange.getStock(stockSymbol)!;
+    
+    const { quantity } = await inquirer.prompt([
+      {
+        type: 'number',
+        name: 'quantity',
+        message: chalk.cyan(`How many shares of ${stock.symbol} would you like to buy?`),
+        validate: (input) => {
+          if (input <= 0) return 'Please enter a positive number';
+          if (input > stock.availableShares) return `Only ${stock.availableShares} shares are available`;
+          return true;
+        }
+      }
+    ]);
+    
+    const totalCost = stock.currentPrice * quantity;
+    
+    const { confirm } = await inquirer.prompt([
+      {
+        type: 'confirm',
+        name: 'confirm',
+        message: chalk.yellow(`Confirm purchase of ${quantity} ${stock.symbol} shares for $${totalCost.toFixed(2)}?`)
+      }
+    ]);
+    
+    if (confirm) {
+      const transaction = this.blockchain.createTransaction(
+        'exchange',
+        this.userAddress,
+        stock.symbol,
+        quantity,
+        stock.currentPrice
+      );
+      
+      this.stockExchange.executeTransaction(transaction);
+      
+      console.log(chalk.green(`\n✅ Transaction created successfully!`));
+      console.log(chalk.gray(`Transaction ID: ${transaction.id}`));
+      console.log(chalk.yellow(`Note: The transaction is pending until it's mined into a block.\n`));
+      
+      this.displayPendingTransactions();
+    } else {
+      console.log(chalk.red('\n❌ Transaction cancelled.\n'));
+    }
+  }
+  
+  private async sellStocks() {
+    const holdings = this.stockExchange.getUserHoldings(this.userAddress);
+    
+    if (holdings.length === 0) {
+      console.log(chalk.yellow('\nYou don\'t own any stocks to sell.\n'));
+      return;
+    }
+    
+    const { stockSymbol } = await inquirer.prompt([
+      {
+        type: 'list',
+        name: 'stockSymbol',
+        message: chalk.cyan('Which stock would you like to sell?'),
+        choices: holdings.map(holding => {
+          const stock = this.stockExchange.getStock(holding.stockSymbol)!;
+          return {
+            name: `${stock.symbol} - ${stock.name} (${holding.quantity} shares @ $${stock.currentPrice})`,
+            value: stock.symbol
+          };
+        })
+      }
+    ]);
+    
+    const stock = this.stockExchange.getStock(stockSymbol)!;
+    const holding = holdings.find(h => h.stockSymbol === stockSymbol)!;
+    
+    const { quantity } = await inquirer.prompt([
+      {
+        type: 'number',
+        name: 'quantity',
+        message: chalk.cyan(`How many shares of ${stock.symbol} would you like to sell?`),
+        validate: (input) => {
+          if (input <= 0) return 'Please enter a positive number';
+          if (input > holding.quantity) return `You only own ${holding.quantity} shares`;
+          return true;
+        }
+      }
+    ]);
+    
+    const totalValue = stock.currentPrice * quantity;
+    
+    const { confirm } = await inquirer.prompt([
+      {
+        type: 'confirm',
+        name: 'confirm',
+        message: chalk.yellow(`Confirm sale of ${quantity} ${stock.symbol} shares for $${totalValue.toFixed(2)}?`)
+      }
+    ]);
+    
+    if (confirm) {
+      const transaction = this.blockchain.createTransaction(
+        this.userAddress,
+        'exchange',
+        stock.symbol,
+        quantity,
+        stock.currentPrice
+      );
+      
+      this.stockExchange.executeTransaction(transaction);
+      
+      console.log(chalk.green(`\n✅ Transaction created successfully!`));
+      console.log(chalk.gray(`Transaction ID: ${transaction.id}`));
+      console.log(chalk.yellow(`Note: The transaction is pending until it's mined into a block.\n`));
+      
+      this.displayPendingTransactions();
+    } else {
+      console.log(chalk.red('\n❌ Transaction cancelled.\n'));
+    }
+  }
+  
+  private async viewTransactionHistory() {
+    const { filter } = await inquirer.prompt([
+      {
+        type: 'list',
+        name: 'filter',
+        message: chalk.cyan('View transactions:'),
+        choices: [
+          { name: 'All Transactions', value: 'all' },
+          { name: 'My Transactions', value: 'my' },
+          { name: 'By Stock Symbol', value: 'stock' }
+        ]
+      }
+    ]);
+    
+    let transactions: Transaction[] = [];
+    let stockSymbol: string | undefined;
+    
+    if (filter === 'all') {
+      transactions = this.blockchain.getTransactionHistory();
+    } else if (filter === 'my') {
+      transactions = this.blockchain.getTransactionHistory().filter(
+        tx => tx.from === this.userAddress || tx.to === this.userAddress
+      );
+    } else if (filter === 'stock') {
+      const stocks = this.stockExchange.getAllStocks();
+      const { symbol } = await inquirer.prompt([
+        {
+          type: 'list',
+          name: 'symbol',
+          message: chalk.cyan('Select a stock:'),
+          choices: stocks.map(s => ({ name: `${s.symbol} - ${s.name}`, value: s.symbol }))
+        }
+      ]);
+      stockSymbol = symbol;
+      transactions = this.blockchain.getTransactionHistory(symbol);
+    }
+    
+    if (transactions.length === 0) {
+      console.log(chalk.yellow('\nNo transactions found.\n'));
+      return;
+    }
+    
+    console.log(chalk.magenta(`\n📜 Transaction History${stockSymbol ? ` for ${stockSymbol}` : ''}:`));
+    
+    console.log(chalk.gray('┌──────────┬────────────┬────────────┬───────────┬──────────┐'));
+    console.log(chalk.gray('│ From     │ To         │ Stock      │ Quantity  │ Price($) │'));
+    console.log(chalk.gray('├──────────┼────────────┼────────────┼───────────┼──────────┤'));
+    
+    transactions.forEach(tx => {
+      const fromAddr = tx.from === this.userAddress ? 'You' : tx.from.substring(0, 8);
+      const toAddr = tx.to === this.userAddress ? 'You' : tx.to.substring(0, 8);
+      
+      console.log(chalk.gray('│ ') + 
+        chalk.cyan(fromAddr.padEnd(8)) + chalk.gray(' │ ') +
+        chalk.green(toAddr.padEnd(10)) + chalk.gray(' │ ') +
+        chalk.yellow(tx.stockSymbol.padEnd(10)) + chalk.gray(' │ ') +
+        chalk.blue(tx.quantity.toString().padEnd(9)) + chalk.gray(' │ ') +
+        chalk.magenta(tx.price.toString().padEnd(8)) + chalk.gray(' │')
+      );
+    });
+    
+    console.log(chalk.gray('└──────────┴────────────┴────────────┴───────────┴──────────┘'));
+    console.log();
+  }
+  
+  private mineTransactions() {
+    const pendingTransactions = this.blockchain.getPendingTransactions();
+    
+    if (pendingTransactions.length === 0) {
+      console.log(chalk.yellow('\nThere are no pending transactions to mine.\n'));
+      return;
+    }
+    
+    console.log(chalk.yellow(`\n⛏️  Mining ${pendingTransactions.length} pending transactions...`));
+    
+    const startTime = Date.now();
+    const minedBlock = this.blockchain.mineBlock(this.userAddress);
+    const timeTaken = Date.now() - startTime;
+    
+    console.log(chalk.green(`\n✅ Block successfully mined in ${timeTaken / 1000} seconds!`));
+    console.log(chalk.magenta(`Block #${minedBlock.index} added to the blockchain.`));
+    console.log(chalk.gray(`Hash: ${minedBlock.hash}`));
+    
+    // Display the newly mined block
+    this.displayBlock(minedBlock, true);
+  }
+  
+  private verifyBlockchain() {
+    const isValid = this.blockchain.isChainValid();
+    
+    if (isValid) {
+      console.log(chalk.green('\n✅ Blockchain is valid! All blocks are correctly linked.\n'));
+    } else {
+      console.log(chalk.red('\n❌ Blockchain validation failed! Chain integrity is compromised.\n'));
+    }
+  }
+  
+  private saveBlockchain() {
+    try {
+      this.storage.saveBlockchain();
+      console.log(chalk.green('\n💾 Blockchain data saved successfully!\n'));
+    } catch (error) {
+      console.log(chalk.red('\n❌ Failed to save blockchain data.\n'));
+      console.error(error);
+    }
+  }
+  
+  private displayPendingTransactions() {
+    const pendingTransactions = this.blockchain.getPendingTransactions();
+    
+    console.log(chalk.magenta('\n🔄 Pending Transactions:'));
+    
+    if (pendingTransactions.length === 0) {
+      console.log(chalk.yellow('No pending transactions.'));
+      return;
+    }
+    
+    console.log(chalk.gray('┌────────────────┬──────────┬────────────┬────────────┬───────────┬──────────┐'));
+    console.log(chalk.gray('│ Transaction ID │ From     │ To         │ Stock      │ Quantity  │ Price($) │'));
+    console.log(chalk.gray('├────────────────┼──────────┼────────────┼────────────┼───────────┼──────────┤'));
+    
+    pendingTransactions.forEach(tx => {
+      const fromAddr = tx.from === this.userAddress ? 'You' : tx.from.substring(0, 8);
+      const toAddr = tx.to === this.userAddress ? 'You' : tx.to.substring(0, 8);
+      
+      console.log(chalk.gray('│ ') + 
+        chalk.gray(tx.id.substring(0, 12).padEnd(14)) + chalk.gray(' │ ') +
+        chalk.cyan(fromAddr.padEnd(8)) + chalk.gray(' │ ') +
+        chalk.green(toAddr.padEnd(10)) + chalk.gray(' │ ') +
+        chalk.yellow(tx.stockSymbol.padEnd(10)) + chalk.gray(' │ ') +
+        chalk.blue(tx.quantity.toString().padEnd(9)) + chalk.gray(' │ ') +
+        chalk.magenta(tx.price.toString().padEnd(8)) + chalk.gray(' │')
+      );
+    });
+    
+    console.log(chalk.gray('└────────────────┴──────────┴────────────┴────────────┴───────────┴──────────┘'));
+    console.log();
+  }
+  
+  private viewBlockchain() {
+    const chain = this.blockchain.getChain();
+    
+    console.log(chalk.magenta('\n🔗 Blockchain:'));
+    console.log(chalk.gray('Total Blocks: ') + chalk.yellow(chain.length));
+    
+    for (let i = 0; i < chain.length; i++) {
+      const block = chain[i];
+      if (block) {
+        this.displayBlock(block, i === chain.length - 1);
+      }
+    }
+  }
+  
+  private displayBlock(block: Block, isLatest: boolean = false) {
+    console.log(
+      chalk.gray('\n┌─────────────────────────────────────────────────────────────────────────┐')
+    );
+    console.log(
+      chalk.gray('│ ') + 
+      (isLatest ? chalk.green('🆕 LATEST BLOCK  ') : chalk.cyan(`🧊 BLOCK #${block.index}`)) +
+      chalk.gray(' '.repeat(59 - `BLOCK #${block.index}`.length) + '│')
+    );
+    console.log(chalk.gray('├─────────────────────────────────────────────────────────────────────────┤'));
+    console.log(chalk.gray('│ ') + chalk.yellow('Index:') + ' '.repeat(10) + block.index + chalk.gray(' '.repeat(40) + '│'));
+    console.log(chalk.gray('│ ') + chalk.yellow('Timestamp:') + ' '.repeat(6) + new Date(block.timestamp).toLocaleString() + chalk.gray(' '.repeat(20) + '│'));
+    console.log(chalk.gray('│ ') + chalk.yellow('Hash:') + ' '.repeat(11) + block.hash.substring(0, 32) + '...' + chalk.gray(' '.repeat(7) + '│'));
+    console.log(chalk.gray('│ ') + chalk.yellow('Prev Hash:') + ' '.repeat(6) + block.previousHash.substring(0, 32) + '...' + chalk.gray(' '.repeat(7) + '│'));
+    console.log(chalk.gray('│ ') + chalk.yellow('Nonce:') + ' '.repeat(10) + block.nonce + chalk.gray(' '.repeat(40) + '│'));
+    console.log(chalk.gray('│ ') + chalk.yellow('Transactions:') + ' '.repeat(4) + block.transactions.length + chalk.gray(' '.repeat(40) + '│'));
+    
+    if (block.transactions.length > 0) {
+      console.log(chalk.gray('├─────────────────────────────────────────────────────────────────────────┤'));
+      console.log(chalk.gray('│ ') + chalk.magenta('TRANSACTIONS:') + ' '.repeat(47) + chalk.gray('│'));
+      
+      block.transactions.forEach((tx, idx) => {
+        const fromAddr = tx.from === this.userAddress ? 'You' : tx.from.substring(0, 8);
+        const toAddr = tx.to === this.userAddress ? 'You' : tx.to.substring(0, 8);
+        
+        console.log(chalk.gray('├─────────────────────────────────────────────────────────────────────────┤'));
+        console.log(chalk.gray('│ ') + chalk.blue(`Transaction #${idx + 1}:`) + ' '.repeat(43) + chalk.gray('│'));
+        console.log(chalk.gray('│ ') + chalk.yellow('From:') + ' '.repeat(11) + fromAddr + chalk.gray(' '.repeat(41 - fromAddr.length) + '│'));
+        console.log(chalk.gray('│ ') + chalk.yellow('To:') + ' '.repeat(13) + toAddr + chalk.gray(' '.repeat(41 - toAddr.length) + '│'));
+        console.log(chalk.gray('│ ') + chalk.yellow('Stock:') + ' '.repeat(10) + tx.stockSymbol + chalk.gray(' '.repeat(41 - tx.stockSymbol.length) + '│'));
+        console.log(chalk.gray('│ ') + chalk.yellow('Quantity:') + ' '.repeat(7) + tx.quantity + chalk.gray(' '.repeat(41 - tx.quantity.toString().length) + '│'));
+        console.log(chalk.gray('│ ') + chalk.yellow('Price:') + ' '.repeat(10) + '$' + tx.price + chalk.gray(' '.repeat(40 - tx.price.toString().length) + '│'));
+      });
+    }
+    
+    console.log(chalk.gray('└─────────────────────────────────────────────────────────────────────────┘'));
+  }
+}
