@@ -2,6 +2,7 @@ import { Blockchain } from './blockchain';
 import { StockExchange } from './stock';
 import { CLI } from './cli';
 import { BlockchainStorage } from './storage';
+import { ContractDeployer } from './contracts/deployer';
 import fs from 'fs';
 import path from 'path';
 
@@ -34,6 +35,10 @@ async function main() {
   const blockchain = new Blockchain();
   const stockExchange = new StockExchange();
   const storage = new BlockchainStorage(blockchain, stockExchange);
+  
+  // Deploy smart contracts
+  const deployer = new ContractDeployer(blockchain, stockExchange);
+  deployer.deployAllContracts();
   
   // Load blockchain data if available
   const loadedBlockchain = storage.loadBlockchain();

@@ -1,4 +1,5 @@
 import crypto from 'crypto-js';
+import { SmartContract } from './contracts/base';
 
 export interface Transaction {
   id: string;
@@ -8,6 +9,8 @@ export interface Transaction {
   stockSymbol: string;
   quantity: number;
   price: number;
+  contractType?: string;
+  contractData?: Record<string, any>;
 }
 
 export interface Block {
@@ -23,6 +26,7 @@ export class Blockchain {
   private chain: Block[];
   private difficulty: number;
   private pendingTransactions: Transaction[];
+  private contracts: Map<string, SmartContract> = new Map();
   
   constructor(difficulty: number = 2) {
     this.chain = [];
@@ -64,7 +68,11 @@ export class Blockchain {
     return this.chain[this.chain.length - 1]!;
   }
   
-  createTransaction(from: string, to: string, stockSymbol: string, quantity: number, price: number): Transaction {
+  registerContract(contractType: string, contract: SmartContract): void {
+    this.contracts.set(contractType, contract);
+  }
+  
+  createTransaction(from: string, to: string, stockSymbol: string, quantity: number, price: number, contractType?: string, contractData?: Record<string, any>): Transaction {
     const transaction: Transaction = {
       id: crypto.SHA256(Date.now().toString() + from + to + stockSymbol + quantity + price).toString(),
       timestamp: Date.now(),
@@ -75,11 +83,32 @@ export class Blockchain {
       price
     };
     
+    if (contractType) {
+      transaction.contractType = contractType;
+      transaction.contractData = contractData;
+    }
+    
+    // If this is a contract transaction, validate it first
+    if (contractType && this.contracts.has(contractType)) {
+      const contract = this.contracts.get(contractType)!;
+      if (!contract.validateTransaction(transaction)) {
+        throw new Error(`Invalid transaction for contract type ${contractType}`);
+      }
+    }
+    
     this.pendingTransactions.push(transaction);
     return transaction;
   }
   
   mineBlock(minerAddress: string): Block {
+    // Execute contracts for all pending transactions before mining
+    this.pendingTransactions.forEach(tx => {
+      if (tx.contractType && this.contracts.has(tx.contractType)) {
+        const contract = this.contracts.get(tx.contractType)!;
+        contract.executeTransaction(tx);
+      }
+    });
+
     const block: Omit<Block, 'hash'> = {
       index: this.getLatestBlock().index + 1,
       timestamp: Date.now(),

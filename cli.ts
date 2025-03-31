@@ -4,6 +4,7 @@ import inquirer from 'inquirer';
 import { Blockchain, type Transaction, type Block } from './blockchain';
 import { StockExchange, type Stock } from './stock';
 import { BlockchainStorage } from './storage';
+import { ContractDeployer } from './contracts/deployer';
 
 export class CLI {
   private blockchain: Blockchain;
@@ -58,6 +59,8 @@ export class CLI {
             { name: '🔍 View Blockchain', value: 'viewBlockchain' },
             { name: '✅ Verify Blockchain', value: 'verify' },
             { name: '💾 Save Blockchain', value: 'save' },
+            { name: '📄 Deploy Contract', value: 'deployContract' },
+            { name: '📋 Deploy All Contracts', value: 'deployAllContracts' },
             { name: '❌ Exit', value: 'exit' }
           ]
         }
@@ -90,6 +93,12 @@ export class CLI {
           break;
         case 'save':
           this.saveBlockchain();
+          break;
+        case 'deployContract':
+          await this.deployContract();
+          break;
+        case 'deployAllContracts':
+          this.deployAllContracts();
           break;
         case 'exit':
           console.log(chalk.green('Thank you for using the Decentralized Stock Exchange!'));
@@ -482,5 +491,35 @@ export class CLI {
     }
     
     console.log(chalk.gray('└─────────────────────────────────────────────────────────────────────────┘'));
+  }
+  
+  private async deployContract() {
+    const deployer = new ContractDeployer(this.blockchain, this.stockExchange);
+    
+    const { contractType } = await inquirer.prompt([
+      {
+        type: 'list',
+        name: 'contractType',
+        message: chalk.cyan('Which contract would you like to deploy?'),
+        choices: [
+          { name: 'Market Initialization Contract', value: 'MARKET_INIT' },
+          { name: 'Stock Creation Contract', value: 'STOCK_CREATION' },
+          { name: 'IPO Management Contract', value: 'IPO_MANAGEMENT' },
+          { name: 'Trading Contract', value: 'TRADING' }
+        ]
+      }
+    ]);
+    
+    if (deployer.deployContract(contractType)) {
+      console.log(chalk.green(`\n✅ Contract ${contractType} deployed successfully!\n`));
+    } else {
+      console.log(chalk.red(`\n❌ Failed to deploy contract ${contractType}\n`));
+    }
+  }
+  
+  private deployAllContracts() {
+    const deployer = new ContractDeployer(this.blockchain, this.stockExchange);
+    deployer.deployAllContracts();
+    console.log(chalk.green('\n✅ All contracts deployed successfully!\n'));
   }
 }
