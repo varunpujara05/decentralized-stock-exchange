@@ -61,6 +61,7 @@ export class CLI {
             { name: '💾 Save Blockchain', value: 'save' },
             { name: '📄 Deploy Contract', value: 'deployContract' },
             { name: '📋 Deploy All Contracts', value: 'deployAllContracts' },
+            { name: '➕ List New Stock', value: 'listStock' },
             { name: '❌ Exit', value: 'exit' }
           ]
         }
@@ -99,6 +100,9 @@ export class CLI {
           break;
         case 'deployAllContracts':
           this.deployAllContracts();
+          break;
+        case 'listStock':
+          await this.listNewStock();
           break;
         case 'exit':
           console.log(chalk.green('Thank you for using the Decentralized Stock Exchange!'));
@@ -521,5 +525,41 @@ export class CLI {
     const deployer = new ContractDeployer(this.blockchain, this.stockExchange);
     deployer.deployAllContracts();
     console.log(chalk.green('\n✅ All contracts deployed successfully!\n'));
+  }
+
+  private async listNewStock() {
+    const { symbol, name, price, shares } = await inquirer.prompt([
+      {
+        type: 'input',
+        name: 'symbol',
+        message: chalk.cyan('Enter the stock symbol (e.g., AAPL):'),
+        validate: (input) => input.trim() !== '' || 'Symbol cannot be empty'
+      },
+      {
+        type: 'input',
+        name: 'name',
+        message: chalk.cyan('Enter the stock name (e.g., Apple Inc.):'),
+        validate: (input) => input.trim() !== '' || 'Name cannot be empty'
+      },
+      {
+        type: 'number',
+        name: 'price',
+        message: chalk.cyan('Enter the initial stock price:'),
+        validate: (input) => input > 0 || 'Price must be greater than 0'
+      },
+      {
+        type: 'number',
+        name: 'shares',
+        message: chalk.cyan('Enter the number of available shares:'),
+        validate: (input) => input > 0 || 'Shares must be greater than 0'
+      }
+    ]);
+
+    try {
+      this.stockExchange.addStock({ symbol, name, currentPrice: price, availableShares: shares });
+      console.log(chalk.green(`\n✅ Stock ${symbol} - ${name} listed successfully!\n`));
+    } catch (error) {
+      console.log(chalk.red(`\n❌ Failed to list stock: ${error.message}\n`));
+    }
   }
 }
