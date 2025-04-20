@@ -1,13 +1,24 @@
-import crypto from 'crypto-js';
-import { SmartContract } from './contracts/base';
+import crypto from "crypto-js";
+import { SmartContract } from "./contracts/base";
 
 // Mempool to hold unmined transactions
 export class Mempool {
   private pool: Transaction[] = [];
-  addTransaction(tx: Transaction): void { this.pool.push(tx); }
-  getTransactions(): Transaction[] { return this.pool; }
-  clear(): void { this.pool = []; }
-  removeTransaction(id: string): boolean { const i = this.pool.findIndex(t => t.id === id); if (i < 0) return false; this.pool.splice(i, 1); return true; }
+  addTransaction(tx: Transaction): void {
+    this.pool.push(tx);
+  }
+  getTransactions(): Transaction[] {
+    return this.pool;
+  }
+  clear(): void {
+    this.pool = [];
+  }
+  removeTransaction(id: string): boolean {
+    const i = this.pool.findIndex((t) => t.id === id);
+    if (i < 0) return false;
+    this.pool.splice(i, 1);
+    return true;
+  }
 }
 
 export interface Transaction {
@@ -51,23 +62,25 @@ export class Blockchain {
       index: 0,
       timestamp: Date.now(),
       transactions: [],
-      previousHash: '0',
-      hash: '0',
-      nonce: 0
+      previousHash: "0",
+      hash: "0",
+      nonce: 0,
     };
 
     genesisBlock.hash = this.calculateHash(genesisBlock);
     this.chain.push(genesisBlock);
   }
 
-  private calculateHash(block: Omit<Block, 'hash'>): string {
-    return crypto.SHA256(
-      block.index +
-      block.timestamp +
-      JSON.stringify(block.transactions) +
-      block.previousHash +
-      block.nonce
-    ).toString();
+  private calculateHash(block: Omit<Block, "hash">): string {
+    return crypto
+      .SHA256(
+        block.index +
+          block.timestamp +
+          JSON.stringify(block.transactions) +
+          block.previousHash +
+          block.nonce,
+      )
+      .toString();
   }
 
   private getLatestBlock(): Block {
@@ -81,15 +94,27 @@ export class Blockchain {
     this.contracts.set(contractType, contract);
   }
 
-  createTransaction(from: string, to: string, stockSymbol: string, quantity: number, price: number, contractType?: string, contractData?: Record<string, any>): Transaction {
+  createTransaction(
+    from: string,
+    to: string,
+    stockSymbol: string,
+    quantity: number,
+    price: number,
+    contractType?: string,
+    contractData?: Record<string, any>,
+  ): Transaction {
     const transaction: Transaction = {
-      id: crypto.SHA256(Date.now().toString() + from + to + stockSymbol + quantity + price).toString(),
+      id: crypto
+        .SHA256(
+          Date.now().toString() + from + to + stockSymbol + quantity + price,
+        )
+        .toString(),
       timestamp: Date.now(),
       from,
       to,
       stockSymbol,
       quantity,
-      price
+      price,
     };
 
     if (contractType) {
@@ -101,7 +126,9 @@ export class Blockchain {
     if (contractType && this.contracts.has(contractType)) {
       const contract = this.contracts.get(contractType)!;
       if (!contract.validateTransaction(transaction)) {
-        throw new Error(`Invalid transaction for contract type ${contractType}`);
+        throw new Error(
+          `Invalid transaction for contract type ${contractType}`,
+        );
       }
     }
 
@@ -111,7 +138,7 @@ export class Blockchain {
 
   mineBlock(minerAddress: string): Block {
     // Execute contracts for all mempool transactions before mining
-    this.mempool.getTransactions().forEach(tx => {
+    this.mempool.getTransactions().forEach((tx) => {
       if (tx.contractType && this.contracts.has(tx.contractType)) {
         const contract = this.contracts.get(tx.contractType)!;
         contract.executeTransaction(tx);
@@ -119,23 +146,26 @@ export class Blockchain {
     });
 
     const pending = this.mempool.getTransactions();
-    const block: Omit<Block, 'hash'> = {
+    const block: Omit<Block, "hash"> = {
       index: this.getLatestBlock().index + 1,
       timestamp: Date.now(),
       transactions: pending,
       previousHash: this.getLatestBlock().hash,
-      nonce: 0
+      nonce: 0,
     };
 
     let hash = this.calculateHash(block);
-    while (hash.substring(0, this.difficulty) !== Array(this.difficulty + 1).join('0')) {
+    while (
+      hash.substring(0, this.difficulty) !==
+      Array(this.difficulty + 1).join("0")
+    ) {
       block.nonce++;
       hash = this.calculateHash(block);
     }
 
     const minedBlock: Block = {
       ...block,
-      hash
+      hash,
     };
 
     this.chain.push(minedBlock);
@@ -154,13 +184,16 @@ export class Blockchain {
       }
 
       // Check hash
-      if (currentBlock.hash !== this.calculateHash({
-        index: currentBlock.index,
-        timestamp: currentBlock.timestamp,
-        transactions: currentBlock.transactions,
-        previousHash: currentBlock.previousHash,
-        nonce: currentBlock.nonce
-      })) {
+      if (
+        currentBlock.hash !==
+        this.calculateHash({
+          index: currentBlock.index,
+          timestamp: currentBlock.timestamp,
+          transactions: currentBlock.transactions,
+          previousHash: currentBlock.previousHash,
+          nonce: currentBlock.nonce,
+        })
+      ) {
         return false;
       }
 
@@ -184,8 +217,8 @@ export class Blockchain {
   getTransactionHistory(stockSymbol?: string): Transaction[] {
     const transactions: Transaction[] = [];
 
-    this.chain.forEach(block => {
-      block.transactions.forEach(tx => {
+    this.chain.forEach((block) => {
+      block.transactions.forEach((tx) => {
         if (!stockSymbol || tx.stockSymbol === stockSymbol) {
           transactions.push(tx);
         }

@@ -232,6 +232,24 @@
       "previousHash": "00eef5825c9ab088ac335d0ac4ded2270b7e634843dd28ff7a76091250827987",
       "nonce": 677,
       "hash": "00bc4a616e6bd99051d4395d9bc8e2f76951f8278f12d8c72e7c6a1e257bc9b9"
+    },
+    {
+      "index": 13,
+      "timestamp": 1745160614075,
+      "transactions": [
+        {
+          "id": "3af8cf07eb70fa09940ab0efc30ec8957921f2d1e96c1e4ffcdde215a3f10784",
+          "timestamp": 1745160613381,
+          "from": "exchange",
+          "to": "user-3",
+          "stockSymbol": "MSFT",
+          "quantity": 5,
+          "price": 250
+        }
+      ],
+      "previousHash": "00bc4a616e6bd99051d4395d9bc8e2f76951f8278f12d8c72e7c6a1e257bc9b9",
+      "nonce": 488,
+      "hash": "00247a9c3a08abe0e507c38089660603423bb1414a324c7a1ab5a11044948742"
     }
   ],
   "pendingTransactions": []

@@ -17,7 +17,12 @@
       "quantity": 54
     }
   ],
-  "user-3": [],
+  "user-3": [
+    {
+      "stockSymbol": "MSFT",
+      "quantity": 5
+    }
+  ],
   "user-1": [
     {
       "stockSymbol": "AAPL",
