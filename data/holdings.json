@@ -11,6 +11,10 @@
     {
       "stockSymbol": "AAPL",
       "quantity": 45
+    },
+    {
+      "stockSymbol": "AAC",
+      "quantity": 54
     }
   ],
   "user-3": [],

@@ -1,11 +1,12 @@
 import { Blockchain } from './blockchain';
-import { StockExchange, type UserHolding } from './stock';
+import { StockExchange, type UserHolding, type Stock } from './stock';
 import fs from 'fs';
 import path from 'path';
 
 const DATA_DIR = path.join(process.cwd(), 'data');
 const BLOCKCHAIN_FILE = path.join(DATA_DIR, 'blockchain.json');
 const HOLDINGS_FILE = path.join(DATA_DIR, 'holdings.json');
+const STOCKS_FILE = path.join(DATA_DIR, 'stocks.json');
 
 export class BlockchainStorage {
   private blockchain: Blockchain;
@@ -36,6 +37,12 @@ export class BlockchainStorage {
     fs.writeFileSync(BLOCKCHAIN_FILE, JSON.stringify(data, null, 2));
   }
   
+  saveStocks(): void {
+    if (!this.stockExchange) return;
+    const stocks = this.stockExchange.getAllStocks();
+    fs.writeFileSync(STOCKS_FILE, JSON.stringify(stocks, null, 2));
+  }
+
   saveUserHoldings(): void {
     if (!this.stockExchange) {
       console.error("Stock exchange not set, can't save user holdings");
@@ -49,6 +56,7 @@ export class BlockchainStorage {
   saveAll(): void {
     this.saveBlockchain();
     this.saveUserHoldings();
+    this.saveStocks();
   }
   
   loadBlockchain(): Blockchain | null {
@@ -80,6 +88,20 @@ export class BlockchainStorage {
     }
   }
   
+  loadStocks(): Stock[] | null {
+    if (!fs.existsSync(STOCKS_FILE)) {
+      return null;
+    }
+    try {
+      const raw = fs.readFileSync(STOCKS_FILE, 'utf-8');
+      const stocks = JSON.parse(raw) as Stock[];
+      return stocks;
+    } catch (error) {
+      console.error('Failed to load stocks data:', error);
+      return null;
+    }
+  }
+
   loadUserHoldings(): Map<string, UserHolding[]> | null {
     if (!fs.existsSync(HOLDINGS_FILE)) {
       return null;

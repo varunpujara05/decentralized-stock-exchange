@@ -156,4 +156,10 @@ export class StockExchange {
   loadUserHoldings(holdings: Map<string, UserHolding[]>): void {
     this.userHoldings = new Map(holdings);
   }
+
+  // New method to load persisted stocks
+  loadStocks(stocks: Stock[]): void {
+    this.stocks.clear();
+    stocks.forEach(stock => this.stocks.set(stock.symbol, stock));
+  }
 }

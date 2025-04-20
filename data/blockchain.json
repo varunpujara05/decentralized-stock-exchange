@@ -196,6 +196,24 @@
       "previousHash": "00d7de3df287d4611470ef8742de5425f84b338eb9df2f9a20744a4bbdc2e886",
       "nonce": 84,
       "hash": "0077cc6b628597e7e2ad9bc420ac773b628fc323dc527ea790f49c345b104243"
+    },
+    {
+      "index": 11,
+      "timestamp": 1745151495301,
+      "transactions": [
+        {
+          "id": "871a31d8e25c8c410cc99b10dc5413acac5b22bd1b491951836c9d4dae4d7587",
+          "timestamp": 1745151489613,
+          "from": "exchange",
+          "to": "user-260f",
+          "stockSymbol": "AAC",
+          "quantity": 54,
+          "price": 41
+        }
+      ],
+      "previousHash": "0077cc6b628597e7e2ad9bc420ac773b628fc323dc527ea790f49c345b104243",
+      "nonce": 496,
+      "hash": "00eef5825c9ab088ac335d0ac4ded2270b7e634843dd28ff7a76091250827987"
     }
   ],
   "pendingTransactions": []

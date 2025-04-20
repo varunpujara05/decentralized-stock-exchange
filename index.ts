@@ -54,7 +54,12 @@ async function main() {
   if (loadedHoldings) {
     stockExchange.loadUserHoldings(loadedHoldings);
   }
-  
+  // Load persisted stocks if available
+  const loadedStocks = storage.loadStocks();
+  if (loadedStocks) {
+    stockExchange.loadStocks(loadedStocks);
+  }
+
   // Initialize and start the CLI with user address
   const cli = new CLI(blockchain, stockExchange, userAddress);
   

@@ -1,0 +1,29 @@
+[
+  {
+    "symbol": "AAPL",
+    "name": "Apple Inc.",
+    "currentPrice": 150,
+    "totalShares": 1000,
+    "availableShares": 1000
+  },
+  {
+    "symbol": "MSFT",
+    "name": "Microsoft Corporation",
+    "currentPrice": 250,
+    "totalShares": 1000,
+    "availableShares": 1000
+  },
+  {
+    "symbol": "GOOGL",
+    "name": "Alphabet Inc.",
+    "currentPrice": 2000,
+    "totalShares": 1000,
+    "availableShares": 1000
+  },
+  {
+    "symbol": "AAC",
+    "name": "Alphabet",
+    "currentPrice": 41,
+    "availableShares": 400
+  }
+]
