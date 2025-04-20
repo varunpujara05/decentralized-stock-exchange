@@ -11,6 +11,7 @@ export class CLI {
   private stockExchange: StockExchange;
   private storage: BlockchainStorage;
   private userAddress: string;
+  private predefinedUsers: string[] = ['user-1','user-2','user-3','user-4','user-5','user-6','user-7','user-8'];
   
   constructor(blockchain: Blockchain, stockExchange: StockExchange, userAddress?: string) {
     this.blockchain = blockchain;
@@ -62,6 +63,8 @@ export class CLI {
             { name: '📄 Deploy Contract', value: 'deployContract' },
             { name: '📋 Deploy All Contracts', value: 'deployAllContracts' },
             { name: '➕ List New Stock', value: 'listStock' },
+            { name: '🔄 Peer-to-Peer Trade', value: 'peerTrade' },
+            { name: '🔀 Switch User', value: 'switchUser' },
             { name: '❌ Exit', value: 'exit' }
           ]
         }
@@ -103,6 +106,12 @@ export class CLI {
           break;
         case 'listStock':
           await this.listNewStock();
+          break;
+        case 'peerTrade':
+          await this.peerTrade();
+          break;
+        case 'switchUser':
+          await this.switchUser();
           break;
         case 'exit':
           console.log(chalk.green('Thank you for using the Decentralized Stock Exchange!'));
@@ -560,6 +569,54 @@ export class CLI {
       console.log(chalk.green(`\n✅ Stock ${symbol} - ${name} listed successfully!\n`));
     } catch (error) {
       console.log(chalk.red(`\n❌ Failed to list stock: ${error.message}\n`));
+    }
+  }
+
+  private async switchUser() {
+    const { selectedUser } = await inquirer.prompt([
+      {
+        type: 'list',
+        name: 'selectedUser',
+        message: chalk.cyan('Select user:'),
+        choices: this.predefinedUsers
+      }
+    ]);
+    this.userAddress = selectedUser;
+    console.log(chalk.green(`\n✅ Switched to user: ${selectedUser}\n`));
+    this.displayHeader();
+  }
+
+  private async peerTrade() {
+    const otherUsers = this.predefinedUsers.filter(u => u !== this.userAddress);
+    const tradeRoles = ['Buy from user', 'Sell to user'];
+    const { tradeType } = await inquirer.prompt([{ type: 'list', name: 'tradeType', message: chalk.cyan('Trade type:'), choices: tradeRoles.map(role => ({ name: role, value: role })) }]);
+    if (tradeType === 'Buy from user') {
+      const sellerChoices = otherUsers.filter(u => this.stockExchange.getUserHoldings(u).length > 0);
+      if (sellerChoices.length === 0) { console.log(chalk.yellow('\nNo other users have holdings to trade with.\n')); return; }
+      const { seller } = await inquirer.prompt([{ type: 'list', name: 'seller', message: chalk.cyan('Select seller:'), choices: sellerChoices }]);
+      const sellerHoldings = this.stockExchange.getUserHoldings(seller);
+      const { stockSymbol } = await inquirer.prompt([{ type: 'list', name: 'stockSymbol', message: chalk.cyan('Select stock from seller:'), choices: sellerHoldings.map(h => ({ name: `${h.stockSymbol} (${h.quantity})`, value: h.stockSymbol })) }]);
+      const holding = sellerHoldings.find(h => h.stockSymbol === stockSymbol)!;
+      const { quantity } = await inquirer.prompt([{ type: 'number', name: 'quantity', message: chalk.cyan(`How many shares to buy from ${seller}?`), validate: input => (input <= 0 ? 'Enter positive number' : input > holding.quantity ? `Seller has only ${holding.quantity}` : true) }]);
+      const { price } = await inquirer.prompt([{ type: 'number', name: 'price', message: chalk.cyan('Enter price per share:'), validate: input => input > 0 || 'Price must be greater than 0' }]);
+      const tx = this.blockchain.createTransaction(seller, this.userAddress, stockSymbol, quantity, price);
+      this.stockExchange.executeTransaction(tx);
+      this.storage.saveUserHoldings();
+      console.log(chalk.green(`\n✅ Bought ${quantity} ${stockSymbol} from ${seller} at $${price} per share.`));
+      this.displayPendingTransactions();
+    } else {
+      const { buyer } = await inquirer.prompt([{ type: 'list', name: 'buyer', message: chalk.cyan('Select buyer:'), choices: otherUsers }]);
+      const myHoldings = this.stockExchange.getUserHoldings(this.userAddress);
+      if (myHoldings.length === 0) { console.log(chalk.yellow('\nYou have no holdings to sell.\n')); return; }
+      const { stockSymbol } = await inquirer.prompt([{ type: 'list', name: 'stockSymbol', message: chalk.cyan('Select stock to sell:'), choices: myHoldings.map(h => ({ name: `${h.stockSymbol} (${h.quantity})`, value: h.stockSymbol })) }]);
+      const holding = myHoldings.find(h => h.stockSymbol === stockSymbol)!;
+      const { quantity } = await inquirer.prompt([{ type: 'number', name: 'quantity', message: chalk.cyan(`How many shares to sell to ${buyer}?`), validate: input => (input <= 0 ? 'Enter positive number' : input > holding.quantity ? `You have only ${holding.quantity}` : true) }]);
+      const { price } = await inquirer.prompt([{ type: 'number', name: 'price', message: chalk.cyan('Enter price per share:'), validate: input => input > 0 || 'Price must be greater than 0' }]);
+      const tx = this.blockchain.createTransaction(this.userAddress, buyer, stockSymbol, quantity, price);
+      this.stockExchange.executeTransaction(tx);
+      this.storage.saveUserHoldings();
+      console.log(chalk.green(`\n✅ Sold ${quantity} ${stockSymbol} to ${buyer} at $${price} per share.`));
+      this.displayPendingTransactions();
     }
   }
 }

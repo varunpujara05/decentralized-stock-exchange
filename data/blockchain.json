@@ -133,6 +133,69 @@
       "previousHash": "00cb5b4d79343fe0dbd643ef1ea73a625e05674c111366984fdcc07030ee7863",
       "nonce": 126,
       "hash": "00dbb66e527de393b52f3ec2a29e2a02f6d73ef5e52a1690456f82ef8c2c6c59"
+    },
+    {
+      "index": 8,
+      "timestamp": 1745149664312,
+      "transactions": [
+        {
+          "id": "b915110db685d44e6acbc9b2b546cc35105c5e4aface3ea58c3d7a2fb7344dd6",
+          "timestamp": 1745149657129,
+          "from": "exchange",
+          "to": "user-3",
+          "stockSymbol": "MSFT",
+          "quantity": 1,
+          "price": 250
+        }
+      ],
+      "previousHash": "00dbb66e527de393b52f3ec2a29e2a02f6d73ef5e52a1690456f82ef8c2c6c59",
+      "nonce": 262,
+      "hash": "004515c8e99ea8c18da017d894d382024bbbe911a0b8c8ea3b439ca86d9aa0ce"
+    },
+    {
+      "index": 9,
+      "timestamp": 1745149960800,
+      "transactions": [
+        {
+          "id": "eab9bb70a1c24cb2c03a7e9a9698675522e7d37efb87538a75e2b93b959ead0a",
+          "timestamp": 1745149951605,
+          "from": "user-3",
+          "to": "user-260f",
+          "stockSymbol": "MSFT",
+          "quantity": 1,
+          "price": 14
+        }
+      ],
+      "previousHash": "004515c8e99ea8c18da017d894d382024bbbe911a0b8c8ea3b439ca86d9aa0ce",
+      "nonce": 173,
+      "hash": "00d7de3df287d4611470ef8742de5425f84b338eb9df2f9a20744a4bbdc2e886"
+    },
+    {
+      "index": 10,
+      "timestamp": 1745150032536,
+      "transactions": [
+        {
+          "id": "50639abb00b5455ff3e597b8c2b50c6656d2e27c5df0194e51e5b259ff688970",
+          "timestamp": 1745150000889,
+          "from": "exchange",
+          "to": "user-260f",
+          "stockSymbol": "AAPL",
+          "quantity": 50,
+          "price": 150
+        },
+        {
+          "id": "62874f18d20656a4f266afdac895f2edb5a322fada4e40696f786fbdf22cc71a",
+          "timestamp": 1745150013224,
+          "from": "user-260f",
+          "to": "user-1",
+          "stockSymbol": "AAPL",
+          "quantity": 5,
+          "price": 14
+        }
+      ],
+      "previousHash": "00d7de3df287d4611470ef8742de5425f84b338eb9df2f9a20744a4bbdc2e886",
+      "nonce": 84,
+      "hash": "0077cc6b628597e7e2ad9bc420ac773b628fc323dc527ea790f49c345b104243"
     }
   ],
   "pendingTransactions": []

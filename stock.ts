@@ -101,7 +101,7 @@ export class StockExchange {
     const stock = this.stocks.get(transaction.stockSymbol);
     if (!stock) return false;
     
-    // Buying stocks
+    // Buying stocks from exchange
     if (transaction.from === 'exchange') {
       if (transaction.quantity > stock.availableShares) return false;
       
@@ -110,7 +110,7 @@ export class StockExchange {
       this.updateUserHoldings(transaction.to, transaction.stockSymbol, transaction.quantity);
       return true;
     }
-    // Selling stocks
+    // Selling stocks to exchange
     else if (transaction.to === 'exchange') {
       const holdings = this.getUserHoldings(transaction.from);
       const holding = holdings.find(h => h.stockSymbol === transaction.stockSymbol);
@@ -120,6 +120,15 @@ export class StockExchange {
       stock.availableShares += transaction.quantity;
       this.stocks.set(transaction.stockSymbol, stock);
       this.updateUserHoldings(transaction.from, transaction.stockSymbol, -transaction.quantity);
+      return true;
+    }
+    // Peer-to-peer trade between users
+    else {
+      const holdings = this.getUserHoldings(transaction.from);
+      const holding = holdings.find(h => h.stockSymbol === transaction.stockSymbol);
+      if (!holding || holding.quantity < transaction.quantity) return false;
+      this.updateUserHoldings(transaction.from, transaction.stockSymbol, -transaction.quantity);
+      this.updateUserHoldings(transaction.to, transaction.stockSymbol, transaction.quantity);
       return true;
     }
     

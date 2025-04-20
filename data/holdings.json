@@ -3,6 +3,27 @@
     {
       "stockSymbol": "GOOGL",
       "quantity": 1
+    },
+    {
+      "stockSymbol": "MSFT",
+      "quantity": 1
+    },
+    {
+      "stockSymbol": "AAPL",
+      "quantity": 45
     }
-  ]
+  ],
+  "user-3": [],
+  "user-1": [
+    {
+      "stockSymbol": "AAPL",
+      "quantity": 5
+    }
+  ],
+  "user-2": [],
+  "user-4": [],
+  "user-5": [],
+  "user-6": [],
+  "user-7": [],
+  "user-8": []
 }
