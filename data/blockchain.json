@@ -214,6 +214,24 @@
       "previousHash": "0077cc6b628597e7e2ad9bc420ac773b628fc323dc527ea790f49c345b104243",
       "nonce": 496,
       "hash": "00eef5825c9ab088ac335d0ac4ded2270b7e634843dd28ff7a76091250827987"
+    },
+    {
+      "index": 12,
+      "timestamp": 1745160149134,
+      "transactions": [
+        {
+          "id": "2041b836e7fd36677690dd3e8a6c247733a849251eb42b0c25c249576f1869af",
+          "timestamp": 1745160146143,
+          "from": "user-1",
+          "to": "user-260f",
+          "stockSymbol": "AAPL",
+          "quantity": 1,
+          "price": 2
+        }
+      ],
+      "previousHash": "00eef5825c9ab088ac335d0ac4ded2270b7e634843dd28ff7a76091250827987",
+      "nonce": 677,
+      "hash": "00bc4a616e6bd99051d4395d9bc8e2f76951f8278f12d8c72e7c6a1e257bc9b9"
     }
   ],
   "pendingTransactions": []

@@ -12,6 +12,7 @@ export class CLI {
   private storage: BlockchainStorage;
   private userAddress: string;
   private predefinedUsers: string[] = ['user-1','user-2','user-3','user-4','user-5','user-6','user-7','user-8'];
+  private autoMineInterval: any;
   
   constructor(blockchain: Blockchain, stockExchange: StockExchange, userAddress?: string) {
     this.blockchain = blockchain;
@@ -27,7 +28,9 @@ export class CLI {
   async start() {
     console.clear();
     this.displayHeader();
+    this.startAutoMine();
     await this.showMainMenu();
+    clearInterval(this.autoMineInterval!);
   }
   
   private displayHeader() {
@@ -565,10 +568,14 @@ export class CLI {
     ]);
 
     try {
-      this.stockExchange.addStock({ symbol, name, currentPrice: price, availableShares: shares });
+      this.stockExchange.addStock({ symbol, name, currentPrice: price, totalShares: shares, availableShares: shares });
       console.log(chalk.green(`\n✅ Stock ${symbol} - ${name} listed successfully!\n`));
     } catch (error) {
-      console.log(chalk.red(`\n❌ Failed to list stock: ${error.message}\n`));
+      if (error instanceof Error) {
+        console.log(chalk.red(`\n❌ Failed to list stock: ${error.message}\n`));
+      } else {
+        console.log(chalk.red(`\n❌ Failed to list stock: ${String(error)}\n`));
+      }
     }
   }
 
@@ -618,5 +625,18 @@ export class CLI {
       console.log(chalk.green(`\n✅ Sold ${quantity} ${stockSymbol} to ${buyer} at $${price} per share.`));
       this.displayPendingTransactions();
     }
+  }
+
+  private startAutoMine() {
+    this.autoMineInterval = setInterval(() => {
+      const pending = this.blockchain.getPendingTransactions();
+      if (pending.length > 0) {
+        console.log(chalk.yellow('\n⏱️  Auto-mining pending transactions...'));
+        const minedBlock = this.blockchain.mineBlock(this.userAddress);
+        this.storage.saveAll();
+        console.log(chalk.green(`\n✅ Auto-mined block #${minedBlock.index}`));
+        this.displayPendingTransactions();
+      }
+    }, 4000);
   }
 }
