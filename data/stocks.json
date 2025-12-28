@@ -4,14 +4,14 @@
     "name": "Apple Inc.",
     "currentPrice": 150,
     "totalShares": 1000,
-    "availableShares": 1000
+    "availableShares": 989
   },
   {
     "symbol": "MSFT",
     "name": "Microsoft Corporation",
     "currentPrice": 250,
     "totalShares": 1000,
-    "availableShares": 995
+    "availableShares": 990
   },
   {
     "symbol": "GOOGL",
@@ -25,5 +25,12 @@
     "name": "Alphabet",
     "currentPrice": 41,
     "availableShares": 400
+  },
+  {
+    "symbol": "PPXL",
+    "name": "perplexity",
+    "currentPrice": 1,
+    "totalShares": 100000000,
+    "availableShares": 99999600
   }
 ]

@@ -6,15 +6,19 @@
     },
     {
       "stockSymbol": "MSFT",
-      "quantity": 1
+      "quantity": 6
     },
     {
       "stockSymbol": "AAPL",
-      "quantity": 46
+      "quantity": 53
     },
     {
       "stockSymbol": "AAC",
       "quantity": 54
+    },
+    {
+      "stockSymbol": "PPXL",
+      "quantity": 400
     }
   ],
   "user-3": [
@@ -26,11 +30,16 @@
   "user-1": [
     {
       "stockSymbol": "AAPL",
-      "quantity": 4
+      "quantity": 3
     }
   ],
   "user-2": [],
-  "user-4": [],
+  "user-4": [
+    {
+      "stockSymbol": "AAPL",
+      "quantity": 5
+    }
+  ],
   "user-5": [],
   "user-6": [],
   "user-7": [],

@@ -1,256 +1,382 @@
 {
-  "chain": [
-    {
-      "index": 0,
-      "timestamp": 1743009401258,
-      "transactions": [],
-      "previousHash": "0",
-      "hash": "10635a847fb70c07ebd226317038074e37066eeb0a67f6809ffe3eb5662a6d0c",
-      "nonce": 0
-    },
-    {
-      "index": 1,
-      "timestamp": 1743009444598,
-      "transactions": [
-        {
-          "id": "8767ec6d71fbf21fc825f598c3c0f705604a5944c36b186717dd4ccaa3ea70ce",
-          "timestamp": 1743009440539,
-          "from": "exchange",
-          "to": "user-18e0",
-          "stockSymbol": "AAPL",
-          "quantity": 1,
-          "price": 150
-        }
-      ],
-      "previousHash": "10635a847fb70c07ebd226317038074e37066eeb0a67f6809ffe3eb5662a6d0c",
-      "nonce": 663,
-      "hash": "001a1bb850b4d96c861c62f003455c1171e29211ce3e1b85a9d310f4f8d5a4cd"
-    },
-    {
-      "index": 2,
-      "timestamp": 1743010058350,
-      "transactions": [
-        {
-          "id": "a88ad41f582b6deb1b5f6ce0b6499d37f847020197b65541a8b535eeec7b454f",
-          "timestamp": 1743010045442,
-          "from": "exchange",
-          "to": "user-3a0",
-          "stockSymbol": "AAPL",
-          "quantity": 2,
-          "price": 150
-        }
-      ],
-      "previousHash": "001a1bb850b4d96c861c62f003455c1171e29211ce3e1b85a9d310f4f8d5a4cd",
-      "nonce": 9,
-      "hash": "000bc28211a775bbccbad0154e1fe39c980c66d4e32dd12e338af8f96078e041"
-    },
-    {
-      "index": 3,
-      "timestamp": 1743010147141,
-      "transactions": [
-        {
-          "id": "183f94608a48d93ac733860f556a31370b58de669223d41280e17e666509da62",
-          "timestamp": 1743010143225,
-          "from": "user-3a0",
-          "to": "exchange",
-          "stockSymbol": "AAPL",
-          "quantity": 1,
-          "price": 150
-        }
-      ],
-      "previousHash": "000bc28211a775bbccbad0154e1fe39c980c66d4e32dd12e338af8f96078e041",
-      "nonce": 49,
-      "hash": "0092b53d7c9e61b8afeb6b942b8d765a720a0fadb03c79c914e7f7fd9d986cd2"
-    },
-    {
-      "index": 4,
-      "timestamp": 1743010207005,
-      "transactions": [
-        {
-          "id": "90f3dd51a44e26e213e183ddaa3ab14434a5c24525f8218471b99bba2986630f",
-          "timestamp": 1743010202987,
-          "from": "exchange",
-          "to": "user-bbf",
-          "stockSymbol": "AAPL",
-          "quantity": 1,
-          "price": 150
-        }
-      ],
-      "previousHash": "0092b53d7c9e61b8afeb6b942b8d765a720a0fadb03c79c914e7f7fd9d986cd2",
-      "nonce": 459,
-      "hash": "0045e1320b422ba66ba39e2989b0d098bc8770efd9d0785885feba9f335d23a7"
-    },
-    {
-      "index": 5,
-      "timestamp": 1743011141836,
-      "transactions": [
-        {
-          "id": "6a859069e3dd3843e8cb414d62250510486678fe5135f8675ecc0ffe539ffb8d",
-          "timestamp": 1743011133986,
-          "from": "exchange",
-          "to": "user-260f",
-          "stockSymbol": "AAPL",
-          "quantity": 1,
-          "price": 150
-        }
-      ],
-      "previousHash": "0045e1320b422ba66ba39e2989b0d098bc8770efd9d0785885feba9f335d23a7",
-      "nonce": 140,
-      "hash": "00850773db2e7a57ea347328f059d98ad2119134744bf6972922e44bd98fa8c7"
-    },
-    {
-      "index": 6,
-      "timestamp": 1743011208752,
-      "transactions": [
-        {
-          "id": "8ca5f6131282875c7d550c95b4bfb93dc37ec62be3259b5b42758c6e170667dc",
-          "timestamp": 1743011200770,
-          "from": "exchange",
-          "to": "user-260f",
-          "stockSymbol": "GOOGL",
-          "quantity": 1,
-          "price": 2000
-        }
-      ],
-      "previousHash": "00850773db2e7a57ea347328f059d98ad2119134744bf6972922e44bd98fa8c7",
-      "nonce": 37,
-      "hash": "00cb5b4d79343fe0dbd643ef1ea73a625e05674c111366984fdcc07030ee7863"
-    },
-    {
-      "index": 7,
-      "timestamp": 1743436746166,
-      "transactions": [
-        {
-          "id": "6fe3ed44b4bbab3025e27debcd42bf337f41096575eabcf8e8b00b4e35e8ff7a",
-          "timestamp": 1743436742022,
-          "from": "user-260f",
-          "to": "exchange",
-          "stockSymbol": "AAPL",
-          "quantity": 1,
-          "price": 150
-        }
-      ],
-      "previousHash": "00cb5b4d79343fe0dbd643ef1ea73a625e05674c111366984fdcc07030ee7863",
-      "nonce": 126,
-      "hash": "00dbb66e527de393b52f3ec2a29e2a02f6d73ef5e52a1690456f82ef8c2c6c59"
-    },
-    {
-      "index": 8,
-      "timestamp": 1745149664312,
-      "transactions": [
-        {
-          "id": "b915110db685d44e6acbc9b2b546cc35105c5e4aface3ea58c3d7a2fb7344dd6",
-          "timestamp": 1745149657129,
-          "from": "exchange",
-          "to": "user-3",
-          "stockSymbol": "MSFT",
-          "quantity": 1,
-          "price": 250
-        }
-      ],
-      "previousHash": "00dbb66e527de393b52f3ec2a29e2a02f6d73ef5e52a1690456f82ef8c2c6c59",
-      "nonce": 262,
-      "hash": "004515c8e99ea8c18da017d894d382024bbbe911a0b8c8ea3b439ca86d9aa0ce"
-    },
-    {
-      "index": 9,
-      "timestamp": 1745149960800,
-      "transactions": [
-        {
-          "id": "eab9bb70a1c24cb2c03a7e9a9698675522e7d37efb87538a75e2b93b959ead0a",
-          "timestamp": 1745149951605,
-          "from": "user-3",
-          "to": "user-260f",
-          "stockSymbol": "MSFT",
-          "quantity": 1,
-          "price": 14
-        }
-      ],
-      "previousHash": "004515c8e99ea8c18da017d894d382024bbbe911a0b8c8ea3b439ca86d9aa0ce",
-      "nonce": 173,
-      "hash": "00d7de3df287d4611470ef8742de5425f84b338eb9df2f9a20744a4bbdc2e886"
-    },
-    {
-      "index": 10,
-      "timestamp": 1745150032536,
-      "transactions": [
-        {
-          "id": "50639abb00b5455ff3e597b8c2b50c6656d2e27c5df0194e51e5b259ff688970",
-          "timestamp": 1745150000889,
-          "from": "exchange",
-          "to": "user-260f",
-          "stockSymbol": "AAPL",
-          "quantity": 50,
-          "price": 150
-        },
-        {
-          "id": "62874f18d20656a4f266afdac895f2edb5a322fada4e40696f786fbdf22cc71a",
-          "timestamp": 1745150013224,
-          "from": "user-260f",
-          "to": "user-1",
-          "stockSymbol": "AAPL",
-          "quantity": 5,
-          "price": 14
-        }
-      ],
-      "previousHash": "00d7de3df287d4611470ef8742de5425f84b338eb9df2f9a20744a4bbdc2e886",
-      "nonce": 84,
-      "hash": "0077cc6b628597e7e2ad9bc420ac773b628fc323dc527ea790f49c345b104243"
-    },
-    {
-      "index": 11,
-      "timestamp": 1745151495301,
-      "transactions": [
-        {
-          "id": "871a31d8e25c8c410cc99b10dc5413acac5b22bd1b491951836c9d4dae4d7587",
-          "timestamp": 1745151489613,
-          "from": "exchange",
-          "to": "user-260f",
-          "stockSymbol": "AAC",
-          "quantity": 54,
-          "price": 41
-        }
-      ],
-      "previousHash": "0077cc6b628597e7e2ad9bc420ac773b628fc323dc527ea790f49c345b104243",
-      "nonce": 496,
-      "hash": "00eef5825c9ab088ac335d0ac4ded2270b7e634843dd28ff7a76091250827987"
-    },
-    {
-      "index": 12,
-      "timestamp": 1745160149134,
-      "transactions": [
-        {
-          "id": "2041b836e7fd36677690dd3e8a6c247733a849251eb42b0c25c249576f1869af",
-          "timestamp": 1745160146143,
-          "from": "user-1",
-          "to": "user-260f",
-          "stockSymbol": "AAPL",
-          "quantity": 1,
-          "price": 2
-        }
-      ],
-      "previousHash": "00eef5825c9ab088ac335d0ac4ded2270b7e634843dd28ff7a76091250827987",
-      "nonce": 677,
-      "hash": "00bc4a616e6bd99051d4395d9bc8e2f76951f8278f12d8c72e7c6a1e257bc9b9"
-    },
-    {
-      "index": 13,
-      "timestamp": 1745160614075,
-      "transactions": [
-        {
-          "id": "3af8cf07eb70fa09940ab0efc30ec8957921f2d1e96c1e4ffcdde215a3f10784",
-          "timestamp": 1745160613381,
-          "from": "exchange",
-          "to": "user-3",
-          "stockSymbol": "MSFT",
-          "quantity": 5,
-          "price": 250
-        }
-      ],
-      "previousHash": "00bc4a616e6bd99051d4395d9bc8e2f76951f8278f12d8c72e7c6a1e257bc9b9",
-      "nonce": 488,
-      "hash": "00247a9c3a08abe0e507c38089660603423bb1414a324c7a1ab5a11044948742"
-    }
-  ],
-  "pendingTransactions": []
+	"chain": [
+		{
+			"index": 0,
+			"timestamp": 1743009401258,
+			"transactions": [],
+			"previousHash": "0",
+			"hash": "10635a847fb70c07ebd226317038074e37066eeb0a67f6809ffe3eb5662a6d0c",
+			"nonce": 0
+		},
+		{
+			"index": 1,
+			"timestamp": 1743009444598,
+			"transactions": [
+				{
+					"id": "8767ec6d71fbf21fc825f598c3c0f705604a5944c36b186717dd4ccaa3ea70ce",
+					"timestamp": 1743009440539,
+					"from": "exchange",
+					"to": "user-18e0",
+					"stockSymbol": "AAPL",
+					"quantity": 1,
+					"price": 150
+				}
+			],
+			"previousHash": "10635a847fb70c07ebd226317038074e37066eeb0a67f6809ffe3eb5662a6d0c",
+			"nonce": 663,
+			"hash": "001a1bb850b4d96c861c62f003455c1171e29211ce3e1b85a9d310f4f8d5a4cd"
+		},
+		{
+			"index": 2,
+			"timestamp": 1743010058350,
+			"transactions": [
+				{
+					"id": "a88ad41f582b6deb1b5f6ce0b6499d37f847020197b65541a8b535eeec7b454f",
+					"timestamp": 1743010045442,
+					"from": "exchange",
+					"to": "user-3a0",
+					"stockSymbol": "AAPL",
+					"quantity": 2,
+					"price": 150
+				}
+			],
+			"previousHash": "001a1bb850b4d96c861c62f003455c1171e29211ce3e1b85a9d310f4f8d5a4cd",
+			"nonce": 9,
+			"hash": "000bc28211a775bbccbad0154e1fe39c980c66d4e32dd12e338af8f96078e041"
+		},
+		{
+			"index": 3,
+			"timestamp": 1743010147141,
+			"transactions": [
+				{
+					"id": "183f94608a48d93ac733860f556a31370b58de669223d41280e17e666509da62",
+					"timestamp": 1743010143225,
+					"from": "user-3a0",
+					"to": "exchange",
+					"stockSymbol": "AAPL",
+					"quantity": 1,
+					"price": 150
+				}
+			],
+			"previousHash": "000bc28211a775bbccbad0154e1fe39c980c66d4e32dd12e338af8f96078e041",
+			"nonce": 49,
+			"hash": "0092b53d7c9e61b8afeb6b942b8d765a720a0fadb03c79c914e7f7fd9d986cd2"
+		},
+		{
+			"index": 4,
+			"timestamp": 1743010207005,
+			"transactions": [
+				{
+					"id": "90f3dd51a44e26e213e183ddaa3ab14434a5c24525f8218471b99bba2986630f",
+					"timestamp": 1743010202987,
+					"from": "exchange",
+					"to": "user-bbf",
+					"stockSymbol": "AAPL",
+					"quantity": 1,
+					"price": 150
+				}
+			],
+			"previousHash": "0092b53d7c9e61b8afeb6b942b8d765a720a0fadb03c79c914e7f7fd9d986cd2",
+			"nonce": 459,
+			"hash": "0045e1320b422ba66ba39e2989b0d098bc8770efd9d0785885feba9f335d23a7"
+		},
+		{
+			"index": 5,
+			"timestamp": 1743011141836,
+			"transactions": [
+				{
+					"id": "6a859069e3dd3843e8cb414d62250510486678fe5135f8675ecc0ffe539ffb8d",
+					"timestamp": 1743011133986,
+					"from": "exchange",
+					"to": "user-260f",
+					"stockSymbol": "AAPL",
+					"quantity": 1,
+					"price": 150
+				}
+			],
+			"previousHash": "0045e1320b422ba66ba39e2989b0d098bc8770efd9d0785885feba9f335d23a7",
+			"nonce": 140,
+			"hash": "00850773db2e7a57ea347328f059d98ad2119134744bf6972922e44bd98fa8c7"
+		},
+		{
+			"index": 6,
+			"timestamp": 1743011208752,
+			"transactions": [
+				{
+					"id": "8ca5f6131282875c7d550c95b4bfb93dc37ec62be3259b5b42758c6e170667dc",
+					"timestamp": 1743011200770,
+					"from": "exchange",
+					"to": "user-260f",
+					"stockSymbol": "GOOGL",
+					"quantity": 1,
+					"price": 2000
+				}
+			],
+			"previousHash": "00850773db2e7a57ea347328f059d98ad2119134744bf6972922e44bd98fa8c7",
+			"nonce": 37,
+			"hash": "00cb5b4d79343fe0dbd643ef1ea73a625e05674c111366984fdcc07030ee7863"
+		},
+		{
+			"index": 7,
+			"timestamp": 1743436746166,
+			"transactions": [
+				{
+					"id": "6fe3ed44b4bbab3025e27debcd42bf337f41096575eabcf8e8b00b4e35e8ff7a",
+					"timestamp": 1743436742022,
+					"from": "user-260f",
+					"to": "exchange",
+					"stockSymbol": "AAPL",
+					"quantity": 1,
+					"price": 150
+				}
+			],
+			"previousHash": "00cb5b4d79343fe0dbd643ef1ea73a625e05674c111366984fdcc07030ee7863",
+			"nonce": 126,
+			"hash": "00dbb66e527de393b52f3ec2a29e2a02f6d73ef5e52a1690456f82ef8c2c6c59"
+		},
+		{
+			"index": 8,
+			"timestamp": 1745149664312,
+			"transactions": [
+				{
+					"id": "b915110db685d44e6acbc9b2b546cc35105c5e4aface3ea58c3d7a2fb7344dd6",
+					"timestamp": 1745149657129,
+					"from": "exchange",
+					"to": "user-3",
+					"stockSymbol": "MSFT",
+					"quantity": 1,
+					"price": 250
+				}
+			],
+			"previousHash": "00dbb66e527de393b52f3ec2a29e2a02f6d73ef5e52a1690456f82ef8c2c6c59",
+			"nonce": 262,
+			"hash": "004515c8e99ea8c18da017d894d382024bbbe911a0b8c8ea3b439ca86d9aa0ce"
+		},
+		{
+			"index": 9,
+			"timestamp": 1745149960800,
+			"transactions": [
+				{
+					"id": "eab9bb70a1c24cb2c03a7e9a9698675522e7d37efb87538a75e2b93b959ead0a",
+					"timestamp": 1745149951605,
+					"from": "user-3",
+					"to": "user-260f",
+					"stockSymbol": "MSFT",
+					"quantity": 1,
+					"price": 14
+				}
+			],
+			"previousHash": "004515c8e99ea8c18da017d894d382024bbbe911a0b8c8ea3b439ca86d9aa0ce",
+			"nonce": 173,
+			"hash": "00d7de3df287d4611470ef8742de5425f84b338eb9df2f9a20744a4bbdc2e886"
+		},
+		{
+			"index": 10,
+			"timestamp": 1745150032536,
+			"transactions": [
+				{
+					"id": "50639abb00b5455ff3e597b8c2b50c6656d2e27c5df0194e51e5b259ff688970",
+					"timestamp": 1745150000889,
+					"from": "exchange",
+					"to": "user-260f",
+					"stockSymbol": "AAPL",
+					"quantity": 50,
+					"price": 150
+				},
+				{
+					"id": "62874f18d20656a4f266afdac895f2edb5a322fada4e40696f786fbdf22cc71a",
+					"timestamp": 1745150013224,
+					"from": "user-260f",
+					"to": "user-1",
+					"stockSymbol": "AAPL",
+					"quantity": 5,
+					"price": 14
+				}
+			],
+			"previousHash": "00d7de3df287d4611470ef8742de5425f84b338eb9df2f9a20744a4bbdc2e886",
+			"nonce": 84,
+			"hash": "0077cc6b628597e7e2ad9bc420ac773b628fc323dc527ea790f49c345b104243"
+		},
+		{
+			"index": 11,
+			"timestamp": 1745151495301,
+			"transactions": [
+				{
+					"id": "871a31d8e25c8c410cc99b10dc5413acac5b22bd1b491951836c9d4dae4d7587",
+					"timestamp": 1745151489613,
+					"from": "exchange",
+					"to": "user-260f",
+					"stockSymbol": "AAC",
+					"quantity": 54,
+					"price": 41
+				}
+			],
+			"previousHash": "0077cc6b628597e7e2ad9bc420ac773b628fc323dc527ea790f49c345b104243",
+			"nonce": 496,
+			"hash": "00eef5825c9ab088ac335d0ac4ded2270b7e634843dd28ff7a76091250827987"
+		},
+		{
+			"index": 12,
+			"timestamp": 1745160149134,
+			"transactions": [
+				{
+					"id": "2041b836e7fd36677690dd3e8a6c247733a849251eb42b0c25c249576f1869af",
+					"timestamp": 1745160146143,
+					"from": "user-1",
+					"to": "user-260f",
+					"stockSymbol": "AAPL",
+					"quantity": 1,
+					"price": 2
+				}
+			],
+			"previousHash": "00eef5825c9ab088ac335d0ac4ded2270b7e634843dd28ff7a76091250827987",
+			"nonce": 677,
+			"hash": "00bc4a616e6bd99051d4395d9bc8e2f76951f8278f12d8c72e7c6a1e257bc9b9"
+		},
+		{
+			"index": 13,
+			"timestamp": 1745160614075,
+			"transactions": [
+				{
+					"id": "3af8cf07eb70fa09940ab0efc30ec8957921f2d1e96c1e4ffcdde215a3f10784",
+					"timestamp": 1745160613381,
+					"from": "exchange",
+					"to": "user-3",
+					"stockSymbol": "MSFT",
+					"quantity": 5,
+					"price": 250
+				}
+			],
+			"previousHash": "00bc4a616e6bd99051d4395d9bc8e2f76951f8278f12d8c72e7c6a1e257bc9b9",
+			"nonce": 488,
+			"hash": "00247a9c3a08abe0e507c38089660603423bb1414a324c7a1ab5a11044948742"
+		},
+		{
+			"index": 14,
+			"timestamp": 1745160746163,
+			"transactions": [
+				{
+					"id": "5cfc844df17945bb4b91804450f8e4322ff0ce5ce3967d1e1a8923c72398db71",
+					"timestamp": 1745160743391,
+					"from": "exchange",
+					"to": "user-4",
+					"stockSymbol": "AAPL",
+					"quantity": 5,
+					"price": 150
+				}
+			],
+			"previousHash": "00247a9c3a08abe0e507c38089660603423bb1414a324c7a1ab5a11044948742",
+			"nonce": 400,
+			"hash": "0097092687de1c135916e869ddba5526aa4bc736ddb6f1edfece03f002f2a642"
+		},
+		{
+			"index": 15,
+			"timestamp": 1745160770179,
+			"transactions": [
+				{
+					"id": "bcd0804379b40a9ff3531b725d03aa413e5cfde1d5850dc5b66dff6939d084b4",
+					"timestamp": 1745160769389,
+					"from": "user-4",
+					"to": "exchange",
+					"stockSymbol": "AAPL",
+					"quantity": 1,
+					"price": 150
+				}
+			],
+			"previousHash": "0097092687de1c135916e869ddba5526aa4bc736ddb6f1edfece03f002f2a642",
+			"nonce": 310,
+			"hash": "00537ac4717d59967589d0f96d3b9a0357e1f04d4797ef35ca578aaf86ca7b83"
+		},
+		{
+			"index": 16,
+			"timestamp": 1745160782212,
+			"transactions": [
+				{
+					"id": "bb5ca5c8064de7442f25cdd88fb0195def7c8d444db19a332cc9c0ea3273944c",
+					"timestamp": 1745160780156,
+					"from": "user-1",
+					"to": "user-4",
+					"stockSymbol": "AAPL",
+					"quantity": 1,
+					"price": 14
+				}
+			],
+			"previousHash": "00537ac4717d59967589d0f96d3b9a0357e1f04d4797ef35ca578aaf86ca7b83",
+			"nonce": 112,
+			"hash": "00a7f0260b142dee81beea27d67ff8040139050e5c2fbe9d12f894a212f62e2c"
+		},
+		{
+			"index": 17,
+			"timestamp": 1745160922218,
+			"transactions": [
+				{
+					"id": "ff4db2a5d0c5b259b425e9eaad6400c66940548094db168494720fdcfc81baa6",
+					"timestamp": 1745160919565,
+					"from": "exchange",
+					"to": "user-260f",
+					"stockSymbol": "PPXL",
+					"quantity": 400,
+					"price": 1
+				}
+			],
+			"previousHash": "00a7f0260b142dee81beea27d67ff8040139050e5c2fbe9d12f894a212f62e2c",
+			"nonce": 242,
+			"hash": "0038a9af6148938d8d9266bd85da57ed57d829491693a304d17c110a98bae3e6"
+		},
+		{
+			"index": 18,
+			"timestamp": 1745213400280,
+			"transactions": [
+				{
+					"id": "568a029a5e8eae3c1c12cd9d24719005c460a042d871bca0311011278eb79002",
+					"timestamp": 1745213396317,
+					"from": "exchange",
+					"to": "user-260f",
+					"stockSymbol": "AAPL",
+					"quantity": 5,
+					"price": 150
+				}
+			],
+			"previousHash": "0038a9af6148938d8d9266bd85da57ed57d829491693a304d17c110a98bae3e6",
+			"nonce": 271,
+			"hash": "00906206b36cd2ecfec749e61c3585cad2ab20ad17185e9b49a767d056d62c86"
+		},
+		{
+			"index": 19,
+			"timestamp": 1745216079268,
+			"transactions": [
+				{
+					"id": "ab02aeeead421fa413ce0306d3770a020393d1d8cc15b1468194bb531c9e4c79",
+					"timestamp": 1745216075331,
+					"from": "exchange",
+					"to": "user-260f",
+					"stockSymbol": "AAPL",
+					"quantity": 2,
+					"price": 150
+				}
+			],
+			"previousHash": "00906206b36cd2ecfec749e61c3585cad2ab20ad17185e9b49a767d056d62c86",
+			"nonce": 205,
+			"hash": "000b19e5e1e1379dcc175e07354a030a263158e2b3ce990ada17e4d28f6183b6"
+		},
+		{
+			"index": 20,
+			"timestamp": 1745216135379,
+			"transactions": [
+				{
+					"id": "ba662093d86279cf8a060fb181a8dcdbb3eef944eff4f7ddac9a124fcda1e1cb",
+					"timestamp": 1745216133113,
+					"from": "exchange",
+					"to": "user-260f",
+					"stockSymbol": "MSFT",
+					"quantity": 5,
+					"price": 250
+				}
+			],
+			"previousHash": "000b19e5e1e1379dcc175e07354a030a263158e2b3ce990ada17e4d28f6183b6",
+			"nonce": 268,
+			"hash": "0002e77d1cd71421f9db622c36e376e543c63fba1bbf915c0f75d067fa96025"
+		}
+	],
+	"pendingTransactions": []
 }
